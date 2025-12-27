@@ -1,0 +1,223 @@
+html, body {
+  height: 100vh;
+  width: 100vw;
+  margin: 0;
+}
+
+body {
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+}
+
+.content {
+  width: 100vw;
+  color: white;
+  margin: 50px 10px 0px 10px;
+  overflow-y: auto;
+}
+
+.background {
+  background-image: url("/assets/images/1920x1080-photo.png");
+  background-size: cover;
+  width: 100vw;
+  background-position: center;
+  height: 100vh;
+  display: flex;
+}
+
+.overlay {
+  backdrop-filter: blur(10px);
+  background-color: rgba(0, 0, 0, 0.5); /* Adjust the last value (0.5) for transparency */
+  width: 100%;
+  height: 100%;
+  display: flex;
+  overflow-y: auto;
+}
+
+.icon-form {
+  font-size: 20px;
+  margin-left: 5px;
+  margin-right: 5px;
+  pointer-events: none;
+  cursor: default;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+}
+
+mat-card-subtitle {
+  color: white !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+mat-card-title {
+  font-weight: bold !important;
+  font-size: 20px !important;
+}
+
+.description-area {
+  overflow-y: auto;
+  width: 100%;
+  height: 135px;
+}
+
+mat-card-header {
+  display: flex !important;
+  flex-direction: row !important;
+  justify-content: space-between !important;
+}
+
+.mdc-text-field {
+  background-color: transparent !important;
+}
+
+.mdc-text-field--focused {
+  border-radius: 10px !important;
+  outline: none;
+  border-color: white !important;
+  box-shadow: 0 0 5px white;
+  caret-color: transparent !important;
+  background-color: transparent !important;
+}
+
+mat-label, .mat-date-range-input-container, .mat-date-range-input-separator, .mat-mdc-form-field-required-marker {
+  color: white !important;
+}
+
+.mdc-line-ripple::before {
+  color: white !important;
+}
+
+.mdc-text-field--filled:not(.mdc-text-field--disabled) .mdc-line-ripple::before,
+.mdc-text-field--filled:not(.mdc-text-field--disabled) .mdc-line-ripple::after,
+.mdc-text-field--filled .mdc-line-ripple::before,
+.mdc-text-field--filled .mdc-line-ripple::after {
+  border-bottom: 2px solid white !important;
+  border-radius: 10px !important;
+}
+
+.mat-mdc-icon-button {
+  color: white !important;
+}
+
+.mat-calendar-body-selected, .mat-calendar-body-cell-content.mat-focus-indicator:hover,
+.mat-calendar-body-cell-content.mat-focus-indicator:focus {
+  background-color: orange !important;
+}
+
+img.mat-mdc-card-image {
+  height: 50% !important;
+}
+
+/*.mdc-button__label {*/
+/*  color: white;*/
+/*}*/
+
+.explore-button .mdc-button__label {
+  /*color: white !important;*/
+  line-height: 10px;
+  font-weight: bold;
+  text-align: center;
+  color: transparent;
+  -webkit-text-stroke: 1px #fff;
+}
+
+html {
+  --mat-datepicker-calendar-date-in-range-state-background-color: rgba(255, 165, 0, 0.2);
+  --mat-datepicker-calendar-date-hover-state-background-color: orange;
+  --mat-datepicker-calendar-date-focus-state-background-color: rgba(255, 165, 0, 0.5);
+  --mdc-filled-text-field-input-text-placeholder-color: #c0bebe;
+  --mdc-filled-text-field-input-text-color: white;
+  --mdc-filled-text-field-disabled-input-text-color: grey
+}
+
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  /*height: 35px !important;*/
+  /*margin: 0;*/
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+
+button:focus {
+  outline: 1px dotted !important;
+}
+
+button:disabled {
+  color: black !important;
+  background-color: rgba(255, 165, 0, 0.7) !important;
+}
+
+mat-calendar {
+  width: 22vw !important;
+  height: auto !important;
+}
+
+.cdk-overlay-pane {
+  margin-top: -3px !important;
+}
+
+mat-dialog-container {
+  outline: none;
+  border-color: white;
+  box-shadow: 0px 0px 7px 5px white;
+  border-radius: 20px;
+  color: white;
+  text-align: center;
+  align-items: center;
+}
+
+
+.mdc-dialog__surface {
+  outline: none;
+  border-color: white;
+  box-shadow: 0px 0px 7px 5px white;
+  border-radius: 20px !important;
+  color: white;
+  text-align: center;
+  align-items: center;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+}
+
+input[type=password]::-ms-reveal,
+input[type=password]::-ms-clear {
+  display: none !important;
+}
+
+.mat-calendar-previous-button::after, .mat-calendar-next-button::after {
+  color: black !important;
+}
+
+.mat-mdc-icon-button[disabled], .mat-mdc-icon-button.mat-mdc-button-disabled {
+  background-color: white !important;
+}
+
+.mat-mdc-dialog-surface.mdc-dialog__surface {
+  border-radius: 20px !important;
+}
+

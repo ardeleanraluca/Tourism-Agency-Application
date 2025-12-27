@@ -1,0 +1,102 @@
+<div class="background">
+  <div class="overlay">
+    <div class="content">
+      <div class="datepicker-and-search-area">
+        <mat-form-field class="datepicker">
+          <mat-label>Enter a date range</mat-label>
+          <mat-date-range-input [rangePicker]="picker">
+            <input matStartDate placeholder="Start date">
+            <input matEndDate placeholder="End date">
+          </mat-date-range-input>
+          <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+          <mat-date-range-picker #picker></mat-date-range-picker>
+        </mat-form-field>
+
+        <h1 class="title">OFFERS</h1>
+
+        <!--        <div class="search-area">-->
+        <!--          <input-->
+        <!--            (keyup)="applyFilter($event)"-->
+        <!--            [(ngModel)]="searchValue"-->
+        <!--            type="text"-->
+        <!--            class="form-control search-bar"-->
+        <!--            aria-label="Large" aria-describedby="inputGroup-sizing-sm"-->
+        <!--            placeholder="Search..">-->
+        <!--          <div><i class="bi bi-search"></i></div>-->
+        <!--        </div>-->
+      </div>
+
+      <div *ngIf="filteredDestinations.length==0" class="no-available">
+        No available offers <span *ngIf="searchValue!=''">for ' {{searchValue}} '</span>.
+      </div>
+
+      <div class="mat-card-container">
+        <mat-card class="mat-card"
+                  style="cursor: pointer"
+                  *ngFor="let destination of filteredDestinations">
+
+          <img mat-card-image src="../../../assets/images/best-dream-vacations-15.jpg" alt="">
+
+          <mat-card-header>
+            <mat-card-title>
+              <div class="subtitle">
+                <i class="bi bi-pin-map"></i>
+                {{destination.location}}
+              </div>
+
+              <div class="ribbon-wrap">
+                <div class="ribbon">
+                  Offer {{(destination.discount || 0) * 100}}%
+                </div>
+              </div>
+
+            </mat-card-title>
+          </mat-card-header>
+
+          <mat-card-content>
+            <mat-card-subtitle>
+              <div class="subtitle">
+                <i class="bi bi-calendar4-range"></i>
+                <div>Period: {{destination.period}}</div>
+              </div>
+            </mat-card-subtitle>
+            <mat-card-subtitle>
+              <div class="subtitle">
+                <i class="bi bi-currency-dollar"></i>
+                price_per_night: {{'&nbsp;'}}<span class="price">${{destination.price_per_night }}/pers</span>
+                {{'&nbsp;'}}
+                <span
+                  class="new-price"
+                  *ngIf="destination && destination.price_per_night && destination.discount">${{destination.price_per_night - destination.price_per_night * destination.discount}}
+                  /pers</span>
+              </div>
+            </mat-card-subtitle>
+            <mat-card-subtitle>
+              <div class="subtitle">
+                <i class="bi bi-ui-checks-grid"></i>
+                Available spots: {{destination.available_spots}}
+              </div>
+
+              <button mat-button class="book-button" *ngIf="!isAdmin">Book now</button>
+
+              <button mat-icon-button color="accent" class="admin-buttons-edit" *ngIf="isAdmin">
+                <mat-icon>edit</mat-icon>
+              </button>
+
+              <button mat-icon-button class="admin-buttons-delete" *ngIf="isAdmin">
+                <mat-icon>delete</mat-icon>
+              </button>
+            </mat-card-subtitle>
+
+            <div style="margin-bottom: 5px" *ngIf="!isAdmin"></div>
+            <div class="description-area">
+              {{destination.description}}
+            </div>
+
+          </mat-card-content>
+        </mat-card>
+      </div>
+
+    </div>
+  </div>
+</div>

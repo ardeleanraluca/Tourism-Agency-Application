@@ -1,0 +1,73 @@
+<div class="background-popup">
+  <div class="overlay-popup">
+
+    <i class="bi bi-x-lg close-dialog" [mat-dialog-close]="true"></i>
+
+    <div class="content">
+      <h1 class="title">{{'Create Reservation'}}</h1>
+      <h1 class="title">~ {{destinationData.location}} ~</h1>
+      <h1 *ngIf="destinationData.available_spots! === 0">There no more available spots.</h1>
+      <form [formGroup]="reservationForm" (ngSubmit)="onSubmit(destinationData.id!)" ngNativeValidate
+            class="form" *ngIf="destinationData.available_spots!>0">
+        <mat-form-field class="text-field">
+          <mat-label>Spots</mat-label>
+          <input matInput
+                 placeholder="Enter the number of spots"
+                 [required]="true"
+                 type="number"
+                 [min]="1"
+                 [max]="destinationData.available_spots!"
+                 [formControlName]="'reserved_spots'"
+                 (change)="onSpotsChange()">
+          <mat-error
+            *ngIf="reservationForm.get('reserved_spots')?.hasError('required')">{{getErrorMessage('reserved_spots')}}</mat-error>
+          <mat-error
+            *ngIf="reservationForm.get('reserved_spots')?.hasError('spotsOutOfRange')">Please select a number between 1
+            and {{destinationData.available_spots!}}</mat-error>
+          <mat-icon matSuffix>grid_on</mat-icon>
+        </mat-form-field>
+
+        <mat-form-field class="text-field">
+          <mat-label>Enter a date range</mat-label>
+          <mat-date-range-input [rangePicker]="picker" [required]="true" [min]="minDate" [max]="maxDate">
+            <input matStartDate placeholder="Start date" [required]="true"
+                   [formControlName]="'start_date'" (dateChange)="onStartDateChange()">
+            <input matEndDate placeholder="End date" [required]="true" [formControlName]="'end_date'"
+                   (dateChange)="onEndDateChange()">
+          </mat-date-range-input>
+          <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+          <mat-date-range-picker #picker></mat-date-range-picker>
+          <mat-error *ngIf="reservationForm.controls['start_date'].hasError('required')">You must enter a start date
+          </mat-error>
+          <mat-error *ngIf="reservationForm.controls['start_date'].hasError('matStartDateInvalid')">Invalid start date
+          </mat-error>
+          <mat-error *ngIf="reservationForm.controls['start_date'].hasError('dateOutOfRange')">Start Date is outside the
+            allowed range
+          </mat-error>
+          <mat-error *ngIf="reservationForm.controls['end_date'].hasError('required')">You must enter an end date
+          </mat-error>
+          <mat-error *ngIf="reservationForm.controls['end_date'].hasError('matEndDateInvalid')">Invalid end date
+          </mat-error>
+          <mat-error *ngIf="reservationForm.controls['end_date'].hasError('dateOutOfRange')">End Date is outside the
+            allowed range
+          </mat-error>
+
+        </mat-form-field>
+
+
+        <mat-form-field class="text-field">
+          <mat-label>Total price</mat-label>
+          <input matInput
+                 type="number"
+                 [formControlName]="'total_price'">
+          <mat-icon matSuffix>attach_money</mat-icon>
+        </mat-form-field>
+
+        <div>
+          <button mat-button class="add-destination-button-popup" [disabled]="this.reservationForm.invalid">Submit
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,77 @@
+.background-popup {
+  background-image: url("/assets/images/1920x1080-photo.png");
+  background-size: cover;
+  width: 100%;
+  background-position: center;
+  height: 100%;
+  display: flex;
+}
+
+.overlay-popup {
+  backdrop-filter: blur(10px);
+  background-color: rgba(0, 0, 0, 0.75); /* Adjust the last value (0.5) for transparency */
+  width: 100%;
+  height: 100%;
+  display: flex;
+  overflow-y: auto;
+}
+
+.content {
+  width: 100vw;
+  color: white;
+  overflow-y: auto;
+}
+
+.title {
+  margin-top: 1.1rem;
+  font-size: 40px;
+  margin-bottom: 50px;
+  line-height: 10px;
+  font-weight: bold;
+  text-align: center;
+  color: transparent;
+  -webkit-text-stroke: 1px #fff;
+}
+
+.text-field {
+  width: 350px;
+  margin: 5px 20px;
+}
+
+.preview-image {
+  width: 350px;
+  height: 158px;
+  margin-left: 30px;
+  background-size: cover;
+  background-position: center;
+}
+
+.text-field-description {
+  width: 740px;
+  margin: 10px 20px;
+}
+
+.icon-field {
+  margin-bottom: -10px;
+}
+
+.add-destination-button-popup {
+  width: 100px;
+  height: 42px;
+  background-color: orange;
+  margin-top: 15px;
+}
+
+.close-dialog {
+  margin-top: 10px;
+  transform: translateX(500px);
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.form{
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+}

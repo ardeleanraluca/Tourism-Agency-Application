@@ -1,0 +1,113 @@
+<div class="background-popup">
+  <div class="overlay-popup">
+
+    <i class="bi bi-x-lg close-dialog" [mat-dialog-close]="true"></i>
+
+    <div class="content">
+      <h1 class="title">{{destinationData ? 'Update Destination' : 'New Destination'}}</h1>
+      <form [formGroup]="destinationForm" (ngSubmit)="onSubmit()" ngNativeValidate enctype="multipart/form-data">
+        <mat-form-field class="text-field">
+          <mat-label>Location</mat-label>
+          <input matInput
+                 placeholder="Enter the location"
+                 [required]="true"
+                 [formControlName]="'location'">
+          <mat-error *ngIf="destinationForm.get('location')?.invalid">{{getErrorMessage('location')}}</mat-error>
+          <mat-icon matSuffix>location_on</mat-icon>
+        </mat-form-field>
+
+        <mat-form-field class="text-field">
+          <mat-label>Available spots</mat-label>
+          <input matInput
+                 placeholder="Enter the number of available spots"
+                 [required]="true"
+                 type="number"
+                 min="1"
+                 [formControlName]="'available_spots'"
+                 (focusout)="setDefaultForSpots($event)">
+          <mat-error
+            *ngIf="destinationForm.get('available_spots')?.invalid">{{getErrorMessage('available_spots')}}</mat-error>
+          <mat-icon matSuffix>grid_on</mat-icon>
+        </mat-form-field>
+
+        <mat-form-field class="text-field">
+          <mat-label>Price</mat-label>
+          <input matInput
+                 placeholder="Enter the price/night/pers"
+                 [required]="true"
+                 type="number"
+                 min="1"
+                 [formControlName]="'price_per_night'"
+                 (focusout)="setDefaultForPrice($event)">
+          <mat-error
+            *ngIf="destinationForm.get('price_per_night')?.invalid">{{getErrorMessage('price_per_night')}}</mat-error>
+          <mat-icon matSuffix>attach_money</mat-icon>
+        </mat-form-field>
+
+        <mat-form-field class="text-field">
+          <mat-label>Discount</mat-label>
+          <input matInput
+                 placeholder="Enter the discount"
+                 type="number"
+                 min="0"
+                 max="100"
+                 [formControlName]="'discount'"
+                 (focusout)="setDefaultIfEmpty($event)">
+          <mat-icon matSuffix>%</mat-icon>
+        </mat-form-field>
+
+        <mat-form-field class="text-field">
+          <mat-label>Enter a date range</mat-label>
+          <mat-date-range-input [rangePicker]="picker" [required]="true">
+            <input matStartDate placeholder="Start date" [required]="true" [formControlName]="'start_date'">
+            <input matEndDate placeholder="End date" [required]="true" [formControlName]="'end_date'">
+          </mat-date-range-input>
+          <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+          <mat-date-range-picker #picker></mat-date-range-picker>
+          <mat-error *ngIf="destinationForm.controls['start_date'].hasError('required')">You must enter a start date
+          </mat-error>
+          <mat-error *ngIf="destinationForm.controls['start_date'].hasError('matStartDateInvalid')">Invalid start date
+          </mat-error>
+          <mat-error *ngIf="destinationForm.controls['end_date'].hasError('required')">You must enter an end date
+          </mat-error>
+          <mat-error *ngIf="destinationForm.controls['end_date'].hasError('matEndDateInvalid')">Invalid end date
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field class="text-field">
+          <mat-label>Select a file*</mat-label>
+          <input matInput type="text" [value]="selectedFileName" [matTooltip]="selectedFileName "
+                 [required]="false"
+                 [formControlName]="'image'">
+          <mat-icon matSuffix (click)="fileInput.click()" style="cursor: pointer">
+            attach_file
+          </mat-icon>
+          <input #fileInput type="file" (change)="onFileSelected($event)" style="display: none;">
+        </mat-form-field>
+
+        <div style="display: flex; flex-direction: row; margin: 10px 40px">
+          <mat-form-field class="text-field">
+            <mat-label>Description</mat-label>
+            <textarea matInput
+                      placeholder="Write a description" [required]="true"
+                      rows="5"
+                      cols="40"
+                      cdkTextareaAutosize='false'
+                      [formControlName]="'description'"></textarea>
+            <mat-error
+              *ngIf="destinationForm.get('description')?.invalid">{{getErrorMessage('description')}}</mat-error>
+            <mat-icon matSuffix>view_headline</mat-icon>
+          </mat-form-field>
+
+          <div class="preview-image" id="previewImage">
+          </div>
+        </div>
+
+        <div>
+          <button mat-button class="add-destination-button-popup" [disabled]="this.destinationForm.invalid">Submit
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

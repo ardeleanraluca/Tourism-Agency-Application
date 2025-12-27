@@ -1,0 +1,47 @@
+<div class="background">
+  <div class="overlay">
+    <div class="content">
+      <div class="title-and-button">
+        <h1 class="title">Reservations - {{location}} </h1>
+        <button mat-button class="button-statistics" [disabled]="!reservations || reservations.length==0"
+                (click)="viewStatistics()">View
+          Statistics
+        </button>
+      </div>
+
+      <div *ngIf="!reservations || reservations.length==0" class="no-available">
+        No available reservations for {{location}}
+      </div>
+
+      <div class="content-reservations" *ngIf="reservations && reservations.length!==0">
+        <div class="reservations-table">
+          <div style="height:100%;overflow:auto;">
+            <table id="table">
+              <tr>
+                <th>Email</th>
+                <th>Reservation Date</th>
+                <th>Start Date</th>
+                <th>End Date</th>
+                <th>Booked Spots</th>
+                <th>Total Price</th>
+              </tr>
+              <tr *ngFor="let reservation of reservations">
+                <td>{{reservation.user?.email}}</td>
+                <td>{{reservation.reservation_date | date:'dd/MM/yyyy'}}</td>
+                <td>{{reservation.start_date | date:'dd/MM/yyyy'}}</td>
+                <td>{{reservation.end_date | date:'dd/MM/yyyy'}}</td>
+                <td>{{reservation.reserved_spots}}</td>
+                <td>{{reservation.total_price}} $</td>
+              </tr>
+
+            </table>
+          </div>
+        </div>
+
+        <mat-calendar [dateClass]="dateClass"></mat-calendar>
+      </div>
+
+
+    </div>
+  </div>
+</div>

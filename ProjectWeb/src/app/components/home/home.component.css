@@ -1,0 +1,61 @@
+.background-home {
+  background-image: url("/assets/images/1920x1080-photo.png");
+  background-size: cover;
+  width: 100vw;
+  background-position: center;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+.overlay-home {
+  background-color: rgba(0, 0, 0, 0.5); /* Adjust the last value (0.5) for transparency */
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.content {
+  text-align: center;
+  color: white; /* Adjust text color */
+}
+
+.explore-button {
+  margin-top: 40px;
+  font-size: 30px;
+  border-radius: 50px;
+  padding: 40px;
+  background-color: rgba(255, 255, 255, 0.5);
+  color: white;
+  margin-bottom: 20px;
+}
+
+h1 {
+  font-size: 7em;
+  margin-bottom: 0.5em;
+
+  line-height: 10px;
+  font-weight: bold;
+  text-align: center;
+  color: transparent;
+  -webkit-text-stroke: 1px #fff;
+}
+
+h3 {
+  margin-bottom: 80px;
+  font-size: 30px;
+
+  font-family: "Sofia", sans-serif !important;
+  font-weight: 400;
+  font-style: oblique;
+
+}
+
+p {
+  font-size: 1.5em;
+  margin: 0;
+}

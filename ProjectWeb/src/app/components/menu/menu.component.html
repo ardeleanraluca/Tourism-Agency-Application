@@ -1,0 +1,37 @@
+<div class="container-menu">
+  <nav>
+    <div class="wrapper">
+      <div class="logo"><a routerLink="home">ZenJourney</a></div>
+      <ul class="nav-links">
+        <li><a routerLink="home">Home</a></li>
+        <li>
+          <a class="desktop-item">
+            Bookings
+          </a>
+          <ul class="drop-menu">
+            <li><a routerLink="destinations">Journeys</a></li>
+            <li><a routerLink="offers" (click)="goToOffers()">Offers</a></li>
+          </ul>
+        </li>
+        <li><a routerLink="contact">Contact</a></li>
+      </ul>
+      <ul class="nav-links">
+
+        <li><a routerLink="login" *ngIf="!isLogged">Login</a></li>
+        <li><a routerLink="signup" *ngIf="!isLogged">Sign up</a></li>
+        <li><a routerLink="home" *ngIf="isLogged" (click)="onLogOut()">Sign out</a></li>
+
+        <div class="search-area">
+          <input
+            [(ngModel)]="searchValue"
+            (keyup.enter)="onEnterKeyPressed($event)"
+            type="text"
+            class="form-control search-bar"
+            aria-label="Large" aria-describedby="inputGroup-sizing-sm"
+            placeholder="Search a location..">
+          <div><i class="bi bi-search"></i></div>
+        </div>
+      </ul>
+    </div>
+  </nav>
+</div>
